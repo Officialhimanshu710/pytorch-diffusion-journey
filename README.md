@@ -913,29 +913,16 @@ This handbook uses `sqrt(beta_t)` as the standard deviation of the random noise 
 
 ## Quick formula recap
 
-Forward noising:
+**Forward noising:**
+> `xₜ = √(ᾱₜ)x₀ + √(1 - ᾱₜ)ε`
 
-\[
-x_t =
-\sqrt{\bar{\alpha}_t}x_0 +
-\sqrt{1-\bar{\alpha}_t}\epsilon
-\]
+**Noise-prediction loss:**
+> `L = 𝔼[ ‖ε - ε_θ(xₜ, t)‖² ]`
 
-Noise-prediction loss:
+**Schedule:**
+> `αₜ = 1 - βₜ   |   ᾱₜ = ∏ₛ₌₀ᵗ αₛ`
 
-\[
-L = \mathbb{E}\left[
-\|\epsilon-\epsilon_\theta(x_t,t)\|^2
-\right]
-\]
 
-Schedule:
-
-\[
-\alpha_t=1-\beta_t
-\qquad
-\bar{\alpha}_t=\prod_{s=0}^{t}\alpha_s
-\]
 
 ## PyTorch operations to remember
 
